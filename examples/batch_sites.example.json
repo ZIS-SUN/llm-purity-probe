@@ -1,0 +1,34 @@
+{
+  "_doc": "多站点批量示例：可自行写脚本 for 循环调用 probe.py，或扩展 --config 支持",
+  "sites": [
+    {
+      "name": "claude-mid-a",
+      "base": "https://mid-a.example.com",
+      "key_env": "MID_A_KEY",
+      "preset": "claude-mid",
+      "cache": true
+    },
+    {
+      "name": "cn-aggregator",
+      "base": "https://api.example.com",
+      "key_env": "CN_API_KEY",
+      "preset": "cn-main",
+      "cache": false
+    },
+    {
+      "name": "awsb-vakv",
+      "base": "https://api.vakv.cn",
+      "key_env": "VAKV_KEY",
+      "preset": "aws-bedrock-mid",
+      "cache": true
+    },
+    {
+      "name": "deepseek-official",
+      "base": "https://api.deepseek.com",
+      "key_env": "DEEPSEEK_API_KEY",
+      "channel": "deepseek-official",
+      "families": "deepseek",
+      "fast": true
+    }
+  ]
+}

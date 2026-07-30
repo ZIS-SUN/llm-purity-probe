@@ -1,0 +1,248 @@
+{
+  "_doc": "默认模型目录：按厂商家族分组。--families / --preset 会用到。中转站可用 --all-listed 直接测 /v1/models 全量。",
+  "families": {
+    "claude": {
+      "label": "Claude / Anthropic",
+      "expect_any": ["claude", "anthropic"],
+      "reject_any": ["qwen", "通义", "deepseek", "moonshot", "kimi", "gemini", "glm", "chatglm", "gpt-4", "gpt-3", "doubao", "豆包"],
+      "vendor_ok": ["anthropic"],
+      "vendor_bad": ["openai", "google", "alibaba", "moonshot", "deepseek", "zhipu", "meta"],
+      "no_temperature_substrings": ["sonnet-5", "opus-5", "fable-5"],
+      "prefer_apis": ["anthropic", "openai"],
+      "defaults": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-4-5-20250929",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-7",
+        "claude-opus-4-8",
+        "claude-sonnet-5",
+        "claude-opus-5",
+        "claude-fable-5"
+      ]
+    },
+    "gpt": {
+      "label": "GPT / OpenAI",
+      "expect_any": ["gpt", "openai", "chatgpt"],
+      "reject_any": ["claude", "anthropic", "qwen", "deepseek", "gemini", "moonshot", "kimi", "glm"],
+      "vendor_ok": ["openai"],
+      "vendor_bad": ["anthropic", "google", "alibaba", "moonshot", "deepseek", "zhipu"],
+      "no_temperature_substrings": ["o1", "o3", "o4", "gpt-5"],
+      "prefer_apis": ["openai"],
+      "defaults": [
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-5",
+        "o3-mini",
+        "o4-mini"
+      ]
+    },
+    "gemini": {
+      "label": "Gemini / Google",
+      "expect_any": ["gemini", "google"],
+      "reject_any": ["claude", "gpt-4", "openai", "qwen", "deepseek", "moonshot", "kimi", "glm"],
+      "vendor_ok": ["google"],
+      "vendor_bad": ["anthropic", "openai", "alibaba", "moonshot", "deepseek", "zhipu"],
+      "no_temperature_substrings": [],
+      "prefer_apis": ["openai", "gemini"],
+      "defaults": [
+        "gemini-2.5-pro",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-1.5-pro",
+        "gemini-1.5-flash"
+      ]
+    },
+    "deepseek": {
+      "label": "DeepSeek",
+      "expect_any": ["deepseek"],
+      "reject_any": ["claude", "gpt-4", "openai", "qwen", "gemini", "moonshot", "kimi", "glm", "anthropic"],
+      "vendor_ok": ["deepseek"],
+      "vendor_bad": ["anthropic", "openai", "google", "alibaba", "moonshot", "zhipu"],
+      "no_temperature_substrings": ["reasoner", "r1"],
+      "prefer_apis": ["openai"],
+      "defaults": [
+        "deepseek-chat",
+        "deepseek-reasoner",
+        "deepseek-v3",
+        "deepseek-v3.1",
+        "deepseek-r1",
+        "deepseek-v4-flash"
+      ]
+    },
+    "kimi": {
+      "label": "Kimi / Moonshot",
+      "expect_any": ["kimi", "moonshot"],
+      "reject_any": ["claude", "gpt-4", "openai", "qwen", "deepseek", "gemini", "glm", "anthropic"],
+      "vendor_ok": ["moonshot", "kimi"],
+      "vendor_bad": ["anthropic", "openai", "google", "alibaba", "deepseek", "zhipu"],
+      "no_temperature_substrings": [],
+      "prefer_apis": ["openai"],
+      "defaults": [
+        "moonshot-v1-8k",
+        "moonshot-v1-32k",
+        "moonshot-v1-128k",
+        "kimi-latest",
+        "kimi-k2",
+        "kimi-k2.5"
+      ]
+    },
+    "glm": {
+      "label": "GLM / 智谱",
+      "expect_any": ["glm", "chatglm", "zhipu", "智谱"],
+      "reject_any": ["claude", "gpt-4", "openai", "qwen", "deepseek", "gemini", "moonshot", "kimi", "anthropic"],
+      "vendor_ok": ["zhipu", "智谱", "chatglm"],
+      "vendor_bad": ["anthropic", "openai", "google", "alibaba", "moonshot", "deepseek"],
+      "no_temperature_substrings": [],
+      "prefer_apis": ["openai"],
+      "defaults": [
+        "glm-4",
+        "glm-4-flash",
+        "glm-4.5",
+        "glm-4.6",
+        "glm-4-plus",
+        "glm-z1-flash"
+      ]
+    },
+    "qwen": {
+      "label": "Qwen / 通义",
+      "expect_any": ["qwen", "通义", "tongyi", "alibaba"],
+      "reject_any": ["claude", "gpt-4", "openai", "deepseek", "gemini", "moonshot", "kimi", "glm", "anthropic"],
+      "vendor_ok": ["alibaba", "qwen", "通义", "dashscope"],
+      "vendor_bad": ["anthropic", "openai", "google", "moonshot", "deepseek", "zhipu"],
+      "no_temperature_substrings": [],
+      "prefer_apis": ["openai"],
+      "defaults": [
+        "qwen-plus",
+        "qwen-turbo",
+        "qwen-max",
+        "qwen2.5-72b-instruct",
+        "qwen3-235b-a22b",
+        "qwq-32b"
+      ]
+    }
+  },
+  "presets": {
+    "claude-mid": {
+      "desc": "Claude 中转冒烟（含 fable）+ 默认深测",
+      "families": ["claude"],
+      "fast": true,
+      "deep_claude": true
+    },
+    "cn-main": {
+      "desc": "国内主流：DeepSeek + Kimi + GLM + Qwen",
+      "families": ["deepseek", "kimi", "glm", "qwen"],
+      "fast": true
+    },
+    "global-main": {
+      "desc": "国际主流：Claude + GPT + Gemini",
+      "families": ["claude", "gpt", "gemini"],
+      "fast": true
+    },
+    "full-catalog": {
+      "desc": "目录内全部家族默认模型（慢）",
+      "families": ["claude", "gpt", "gemini", "deepseek", "kimi", "glm", "qwen"],
+      "fast": false
+    },
+    "aws-bedrock-mid": {
+      "desc": "AWS Bedrock 类中转（Claude 为主 + 深测 + 缓存）",
+      "families": ["claude"],
+      "channel": "aws-bedrock-mid",
+      "fast": true,
+      "cache": true,
+      "deep_claude": true
+    },
+    "official-openai": {
+      "desc": "官方 OpenAI 兼容形态",
+      "families": ["gpt"],
+      "channel": "official-openai",
+      "fast": true
+    },
+    "official-anthropic": {
+      "desc": "官方 Anthropic 形态",
+      "families": ["claude"],
+      "channel": "official-anthropic",
+      "fast": true,
+      "cache": true
+    }
+  },
+  "channels": {
+    "openai-compat": {
+      "desc": "通用 OpenAI 兼容中转（/v1/chat/completions + /v1/models）",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer"
+    },
+    "official-openai": {
+      "desc": "OpenAI 官方或高度兼容站",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "default_base": "https://api.openai.com"
+    },
+    "official-anthropic": {
+      "desc": "Anthropic 官方 Messages API",
+      "chat_path": "/v1/messages",
+      "models_path": "/v1/models",
+      "auth": "x-api-key",
+      "default_base": "https://api.anthropic.com",
+      "extra_headers": {
+        "anthropic-version": "2023-06-01"
+      }
+    },
+    "aws-bedrock-mid": {
+      "desc": "标榜 AWS Bedrock 的 Claude 中转（OpenAI+Anthropic 双试，抓 msg_bdrk_* id）",
+      "chat_path": "/v1/chat/completions",
+      "messages_path": "/v1/messages",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "dual_api": true,
+      "capture_req_id": true
+    },
+    "deepseek-official": {
+      "desc": "DeepSeek 官方",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "default_base": "https://api.deepseek.com"
+    },
+    "moonshot-official": {
+      "desc": "Moonshot/Kimi 官方",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "default_base": "https://api.moonshot.cn"
+    },
+    "zhipu-official": {
+      "desc": "智谱 GLM 官方 OpenAI 兼容",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "default_base": "https://open.bigmodel.cn/api/paas/v4"
+    },
+    "dashscope-compat": {
+      "desc": "通义/DashScope OpenAI 兼容",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer",
+      "default_base": "https://dashscope.aliyuncs.com/compatible-mode"
+    },
+    "gemini-openai-compat": {
+      "desc": "Gemini 的 OpenAI 兼容端点",
+      "chat_path": "/v1/chat/completions",
+      "models_path": "/v1/models",
+      "auth": "bearer"
+    }
+  },
+  "id_guess_rules": [
+    {"family": "claude", "match": ["claude", "anthropic", "fable"]},
+    {"family": "gpt", "match": ["gpt-", "o1", "o3", "o4", "chatgpt"]},
+    {"family": "gemini", "match": ["gemini"]},
+    {"family": "deepseek", "match": ["deepseek"]},
+    {"family": "kimi", "match": ["kimi", "moonshot"]},
+    {"family": "glm", "match": ["glm", "chatglm"]},
+    {"family": "qwen", "match": ["qwen", "qwq", "tongyi"]}
+  ]
+}

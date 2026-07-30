@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+.idea/
+.vscode/
+# local probe secrets / outputs
+secrets/
+*.local.json
+/tmp/
